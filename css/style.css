@@ -1,0 +1,451 @@
+/* ===========================
+   CSS VARIABLES
+=========================== */
+
+:root{
+    --bg-color:#f5f5f5;
+    --text-color:#222;
+    --card-color:#ffffff;
+    --sidebar-color:#ffffff;
+    --header-color:#0f172a;
+    --primary:#2563eb;
+    --shadow:0 4px 12px rgba(0,0,0,.15);
+}
+
+body.dark-mode{
+    --bg-color:#121212;
+    --text-color:#f5f5f5;
+    --card-color:#1e1e1e;
+    --sidebar-color:#1b1b1b;
+    --header-color:#000;
+    --primary:#3b82f6;
+    --shadow:0 4px 12px rgba(255,255,255,.08);
+}
+
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:var(--bg-color);
+    color:var(--text-color);
+    transition:.3s;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+header{
+    background:var(--header-color);
+    color:#fff;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 30px;
+}
+
+header h1{
+    font-size:28px;
+}
+
+/* ===========================
+   LAYOUT
+=========================== */
+
+.container{
+
+    display:grid;
+
+    grid-template-columns:280px 1fr;
+
+    min-height:calc(100vh - 80px);
+
+}
+
+/* ===========================
+   SIDEBAR
+=========================== */
+
+.sidebar{
+
+    background:var(--sidebar-color);
+
+    padding:25px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.sidebar h2{
+
+    margin-bottom:12px;
+
+}
+
+.sidebar input[type=text]{
+
+    width:100%;
+
+    padding:12px;
+
+    border-radius:8px;
+
+    border:1px solid #ccc;
+
+    margin-bottom:20px;
+
+}
+
+.sidebar hr{
+
+    margin:20px 0;
+
+}
+
+#genreContainer{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+#genreContainer label{
+
+    cursor:pointer;
+
+}
+
+.exercise-links{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+.exercise-links a{
+
+    text-decoration:none;
+
+    color:var(--primary);
+
+    font-weight:bold;
+
+}
+
+.exercise-links a:hover{
+
+    text-decoration:underline;
+
+}
+
+/* ===========================
+   MAIN
+=========================== */
+
+main{
+
+    padding:30px;
+
+}
+
+/* ===========================
+   MOVIE GRID
+=========================== */
+
+.movie-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+
+    gap:25px;
+
+}
+
+/* ===========================
+   MOVIE CARD
+=========================== */
+
+.movie-card{
+
+    background:var(--card-color);
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow);
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.movie-card:hover{
+
+    transform:scale(1.05);
+
+}
+
+.movie-card img{
+
+    width:100%;
+
+    height:320px;
+
+    object-fit:cover;
+
+}
+
+.movie-info{
+
+    padding:15px;
+
+}
+
+.movie-info h3{
+
+    margin-bottom:10px;
+
+    font-size:20px;
+
+}
+
+.movie-info p{
+
+    color:gray;
+
+}
+
+/* ===========================
+   MODAL
+=========================== */
+
+.modal{
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.7);
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+
+}
+
+.modal-content{
+
+    background:var(--card-color);
+
+    color:var(--text-color);
+
+    width:900px;
+
+    max-width:100%;
+
+    border-radius:15px;
+
+    padding:25px;
+
+    position:relative;
+
+}
+
+.closeBtn{
+
+    position:absolute;
+
+    right:20px;
+
+    top:10px;
+
+    font-size:35px;
+
+    cursor:pointer;
+
+}
+
+.modal-body{
+
+    display:flex;
+
+    gap:30px;
+
+}
+
+.modal-body img{
+
+    width:280px;
+
+    border-radius:10px;
+
+}
+
+.modal-text{
+
+    flex:1;
+
+}
+
+.modal-text h2{
+
+    margin-bottom:15px;
+
+}
+
+.modal-text p{
+
+    margin-bottom:12px;
+
+    line-height:1.6;
+
+}
+
+/* ===========================
+   TOGGLE
+=========================== */
+
+.switch{
+
+    position:relative;
+
+    width:60px;
+
+    height:32px;
+
+}
+
+.switch input{
+
+    display:none;
+
+}
+
+.slider{
+
+    position:absolute;
+
+    inset:0;
+
+    background:#999;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.slider::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:24px;
+
+    height:24px;
+
+    left:4px;
+
+    top:4px;
+
+    background:#fff;
+
+    border-radius:50%;
+
+    transition:.3s;
+
+}
+
+input:checked + .slider{
+
+    background:#2563eb;
+
+}
+
+input:checked + .slider::before{
+
+    transform:translateX(28px);
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:900px){
+
+.container{
+
+grid-template-columns:1fr;
+
+}
+
+.sidebar{
+
+box-shadow:none;
+
+}
+
+.modal-body{
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+.modal-body img{
+
+width:220px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+header{
+
+padding:15px;
+
+}
+
+header h1{
+
+font-size:22px;
+
+}
+
+.movie-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}

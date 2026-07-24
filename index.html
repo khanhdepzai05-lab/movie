@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Discovery App</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <h1>
+            <i class="fa-solid fa-film"></i>
+            Movie Discovery App
+        </h1>
+
+        <label class="switch">
+
+            <input type="checkbox" id="themeToggle">
+
+            <span class="slider"></span>
+
+        </label>
+
+    </header>
+
+    <!-- ================= LAYOUT ================= -->
+
+    <div class="container">
+
+        <!-- =========== SIDEBAR =========== -->
+
+        <aside class="sidebar">
+
+            <h2>Tìm kiếm</h2>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Nhập tên phim..."
+            >
+
+            <hr>
+
+            <h2>Thể loại</h2>
+
+            <div id="genreContainer">
+
+                <!-- JS tự tạo -->
+
+            </div>
+
+            <hr>
+
+            <h2>Bài tập trước</h2>
+
+            <div class="exercise-links">
+
+              <a href="baitap35.html" target="_blank">
+                   Bài 35
+              </a>
+
+                <a href="https://khanhdepzai05-lab.github.io/moviediscoveryapp/" target="_blank">
+                    Bài 36
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- =========== MAIN CONTENT =========== -->
+
+        <main>
+
+            <div id="movieContainer" class="movie-grid">
+
+                <!-- JS render -->
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- ================= MODAL ================= -->
+
+    <div id="movieModal" class="modal">
+
+        <div class="modal-content">
+
+            <span class="closeBtn">
+
+                &times;
+
+            </span>
+
+            <div id="modalBody">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
